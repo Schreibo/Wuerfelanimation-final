@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroomscreen Würfelnetz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scene {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .cube {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      transform-style: preserve-3d;
+      transform: rotateX(-25deg) rotateY(35deg);
+      animation: rotateCube 3s ease-in-out forwards;
+    }
+
+    .face {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: rgba(0, 160, 255, 0.8);
+      border: 3px solid white;
+      transition: transform 2.5s ease-in-out;
+      backface-visibility: hidden;
+    }
+
+    /* Würfel */
+    .front  { transform: translateZ(60px); }
+    .back   { transform: rotateY(180deg) translateZ(60px); }
+    .right  { transform: rotateY(90deg) translateZ(60px); }
+    .left   { transform: rotateY(-90deg) translateZ(60px); }
+    .top    { transform: rotateX(90deg) translateZ(60px); }
+    .bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+    @keyframes rotateCube {
+      0% {
+        transform: rotateX(-25deg) rotateY(35deg);
+      }
+      100% {
+        transform: rotateX(-15deg) rotateY(395deg);
+      }
+    }
+
+    /* Aufgeklapptes Netz */
+    .cube.unfold {
+      transform: rotateX(78deg) rotateY(0deg) translateY(60px);
+    }
+
+    .cube.unfold .front {
+      transform: translate(0px, 0px);
+    }
+
+    .cube.unfold .top {
+      transform: translate(0px, -123px);
+    }
+
+    .cube.unfold .bottom {
+      transform: translate(0px, 123px);
+    }
+
+    .cube.unfold .left {
+      transform: translate(-123px, 0px);
+    }
+
+    .cube.unfold .right {
+      transform: translate(123px, 0px);
+    }
+
+    .cube.unfold .back {
+      transform: translate(0px, 246px);
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cube" id="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    const cube = document.getElementById('cube');
+
+    function playAnimation() {
+      cube.classList.remove('unfold');
+
+      void cube.offsetWidth;
+
+      setTimeout(() => {
+        cube.classList.add('unfold');
+      }, 3000);
+    }
+
+    playAnimation();
+
+    setInterval(() => {
+      playAnimation();
+    }, 9000);
+  </script>
+</body>
+</html>
