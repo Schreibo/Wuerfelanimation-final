@@ -127,5 +127,90 @@
       playAnimation();
     }, 9000);
   </script>
+  <div style="position: fixed; top: 20px; left: 20px; z-index: 1000; display: flex; gap: 10px; flex-wrap: wrap;">
+    <button onclick="toggleAnimation()">Start / Stop</button>
+    <select id="netSelector" onchange="changeNet(this.value)">
+      <option value="0">Netz 1</option>
+      <option value="1">Netz 2</option>
+      <option value="2">Netz 3</option>
+      <option value="3">Netz 4</option>
+      <option value="4">Netz 5</option>
+      <option value="5">Netz 6</option>
+      <option value="6">Netz 7</option>
+      <option value="7">Netz 8</option>
+      <option value="8">Netz 9</option>
+      <option value="9">Netz 10</option>
+    </select>
+  </div>
+
+  <script>
+    const cube = document.getElementById('cube');
+    let animationRunning = true;
+    let interval;
+
+    const nets = [
+      { top:[0,-123], bottom:[0,123], left:[-123,0], right:[123,0], back:[0,246] },
+      { top:[0,-123], bottom:[123,0], left:[-123,0], right:[246,0], back:[0,123] },
+      { top:[-123,-123], bottom:[123,123], left:[-123,0], right:[123,0], back:[246,0] },
+      { top:[0,-123], bottom:[0,123], left:[-246,0], right:[123,0], back:[-123,0] },
+      { top:[123,-123], bottom:[0,123], left:[-123,0], right:[123,0], back:[246,0] },
+      { top:[0,-246], bottom:[0,123], left:[-123,0], right:[123,0], back:[0,246] },
+      { top:[123,-123], bottom:[123,123], left:[-123,0], right:[123,0], back:[0,246] },
+      { top:[-123,-123], bottom:[0,123], left:[-246,0], right:[123,0], back:[0,246] },
+      { top:[0,-123], bottom:[246,0], left:[-123,0], right:[123,0], back:[0,123] },
+      { top:[-123,-123], bottom:[123,0], left:[-123,123], right:[123,0], back:[246,0] }
+    ];
+
+    let currentNet = 0;
+
+    function applyNet(index) {
+      const net = nets[index];
+
+      cube.querySelector('.front').style.transform = `translate(0px,0px)`;
+      cube.querySelector('.top').style.transform = `translate(${net.top[0]}px, ${net.top[1]}px)`;
+      cube.querySelector('.bottom').style.transform = `translate(${net.bottom[0]}px, ${net.bottom[1]}px)`;
+      cube.querySelector('.left').style.transform = `translate(${net.left[0]}px, ${net.left[1]}px)`;
+      cube.querySelector('.right').style.transform = `translate(${net.right[0]}px, ${net.right[1]}px)`;
+      cube.querySelector('.back').style.transform = `translate(${net.back[0]}px, ${net.back[1]}px)`;
+    }
+
+    function playAnimation() {
+      cube.classList.remove('unfold');
+
+      cube.querySelector('.front').removeAttribute('style');
+      cube.querySelector('.top').removeAttribute('style');
+      cube.querySelector('.bottom').removeAttribute('style');
+      cube.querySelector('.left').removeAttribute('style');
+      cube.querySelector('.right').removeAttribute('style');
+      cube.querySelector('.back').removeAttribute('style');
+
+      void cube.offsetWidth;
+
+      setTimeout(() => {
+        cube.classList.add('unfold');
+        applyNet(currentNet);
+      }, 3000);
+    }
+
+    function toggleAnimation() {
+      animationRunning = !animationRunning;
+
+      if (animationRunning) {
+        playAnimation();
+        interval = setInterval(playAnimation, 9000);
+      } else {
+        clearInterval(interval);
+      }
+    }
+
+    function changeNet(index) {
+      currentNet = parseInt(index);
+      playAnimation();
+    }
+
+    playAnimation();
+    interval = setInterval(playAnimation, 9000);
+  </script>
 </body>
 </html>
+
